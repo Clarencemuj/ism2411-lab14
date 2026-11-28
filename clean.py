@@ -13,3 +13,9 @@ print(df.isnull().sum())
 #Exercise 2
 df.columns = df.columns.str.lower().str.replace(" ", "_")
 print(df.columns.tolist())
+
+#Exercise 3
+print("Shape before:", df.shape)
+
+# Fill missing values in 'quantity_sold' with its mean so we preserve valid transaction rows instead of losing data over a small missing rate.
+df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].mean())
