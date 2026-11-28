@@ -1,4 +1,7 @@
-
+#Self Assessment Questions  
+#1: I would say flag was the most ambiguous cleaning decision because, it isn't like drop or fill where there is a noticable difference in the columns but a value can be flagged and you would think it makes sense until you go deeper and realize why it was flagged. I would want to check why the value was flagged and how the dataset is affected by the decision.
+#2 I would think so because I described my reasoning without much complex jargon. Also, I wrote the comments with what would make logical sense like how you would assume the negative values in unit price would be because of returns and refunds.
+#3 I didn't expect the negative values in unit price and the maximum quantity order of 9,999 because I would assume the unit price would be positive and the quantity order to not be as high as it was placed.
 
 import pandas as pd
 
@@ -19,7 +22,7 @@ print(df.columns.tolist())
 #Exercise 3
 print("Shape before:", df.shape)
 
-#Fill missing 'quantity_sold' values with the mean so we keep the remaining order fields instead of discarding the entire row
+#Fill missing 'quantity_sold' values with the mean so we keep the remaining order fields instead of removing the entire row
 qty_numeric = pd.to_numeric(df["quantity_sold"], errors="coerce")
 df["quantity_sold"] = qty_numeric.fillna(qty_numeric.mean())
 
