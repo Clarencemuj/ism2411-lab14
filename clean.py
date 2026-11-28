@@ -1,3 +1,5 @@
+
+
 import pandas as pd
 
 # Exercise 1: Inspect
@@ -66,3 +68,12 @@ print(df.describe())
 df = df[df["quantity_sold"] != 9999]
 
 print("Shape after dropping 9,999 placeholder rows:", df.shape)
+
+# Exercise 7
+df.to_csv("data/clean_sales.csv", index=False)
+
+df_reloaded = pd.read_csv("data/clean_sales.csv")
+print(df_reloaded.info())
+
+df_parsed = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+print(df_parsed.info())
